@@ -1,4 +1,4 @@
-package Quiz;
+package Quiz.pertemuan_7.Quiz;
 
 public class CallReferenceVariables {
 

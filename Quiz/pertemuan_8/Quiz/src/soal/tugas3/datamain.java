@@ -1,4 +1,4 @@
-package soal.tugas3;
+package Quiz.pertemuan_8.Quiz.src.soal.tugas3;
 
 
 import java.util.Scanner;

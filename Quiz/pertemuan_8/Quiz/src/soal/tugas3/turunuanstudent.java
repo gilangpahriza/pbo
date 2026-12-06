@@ -1,4 +1,4 @@
-package soal.tugas3;
+package Quiz.pertemuan_8.Quiz.src.soal.tugas3;
 
 
 class StudentDetail extends Student implements Organization {

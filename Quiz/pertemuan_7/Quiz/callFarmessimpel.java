@@ -1,5 +1,4 @@
-package Quiz;
-
+package Quiz.pertemuan_7.Quiz;
 public class callFarmessimpel {
 
     public static double hitungTotal(double harga, int jumlah) {

@@ -1,4 +1,4 @@
-package soal.tugas1;
+package Quiz.pertemuan_8.Quiz.src.soal.tugas1;
 
 //anak 1
 class Manager extends Employee {
