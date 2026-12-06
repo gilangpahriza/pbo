@@ -2,7 +2,7 @@ package Quiz.pertemuan_4.Task;
 
 import java.util.Scanner;
 
-public class keungan {
+public class kngn {
     static Scanner input = new Scanner(System.in);
     static double saldo = 0;
 
