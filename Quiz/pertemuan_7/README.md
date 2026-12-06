@@ -7,7 +7,7 @@ Dokumentasi catatan pembelajaran, contoh kode, dan latihan/kuis **Pertemuan 07**
 - **Penyusun:** Moch Gilang Pahriza (`@gilangpahriza`)
 - **NIM:** 20250801003
 - **Institusi:** Universitas Esa Unggul
-- **Bahasa & Environment:** Java (JDK 27 / JDK 25), Visual Studio Code & Ubuntu (WSL)
+- **Bahasa & Environment:** Java (JDK 27 / JDK 25), Visual Studio Code 
 
 ---
 
