@@ -2,92 +2,137 @@ package keuangan;
 
 import java.util.Scanner;
 
-public class mhs {
-
-    static Scanner input = new Scanner(System.in);
+public class Mhs {
 
     public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
 
-        data mahasiswa = new data();
+        // Inisialisasi objek langsung dari masing-masing Subclass (tersimpan di Heap Memory)
+        MahasiswaReguler mhsReguler = new MahasiswaReguler("Budi");
+        MahasiswaBeasiswa mhsBeasiswa = new MahasiswaBeasiswa("Siti");
 
-        int pilihan;
+        // Array untuk menyimpan riwayat transaksi keuangan
+        Transaksi[] dataTransaksi = new Transaksi[50];
+        int totalTransaksi = 0;
 
+     
         while (true) {
+            System.out.println("\n=== PILIH AKUN MAHASISWA ===");
+            System.out.println("1. " + mhsReguler.getNama() + " (" + mhsReguler.getJalurMasuk() + ")");
+            System.out.println("2. " + mhsBeasiswa.getNama() + " (" + mhsBeasiswa.getJalurMasuk() + ")");
+            System.out.println("0. Keluar Program");
+            System.out.print("Pilih mahasiswa: ");
+            int pilihMhs = input.nextInt();
 
-            System.out.println("\n=== MENU KEUANGAN MAHASISWA ===");
-            System.out.println("1. Tambah pemasukan");
-            System.out.println("2. Catat pengeluaran");
-            System.out.println("3. Lihat saldo");
-            System.out.println("4. Cek kondisi keuangan");
-            System.out.println("5. Cek status UKT");
-            System.out.println("6. Bayar UKT");
-            System.out.println("7. Keluar");
+            if (pilihMhs == 0) {
+                System.out.println("Program selesai.");
+                break;
+            }
 
-            System.out.print("Pilih menu: ");
-            pilihan = input.nextInt();
+            if (pilihMhs != 1 && pilihMhs != 2) {
+                System.out.println("Pilihan tidak tersedia!");
+                continue;
+            }
 
-            switch (pilihan) {
+           
+            while (true) {
+                String namaAktif = (pilihMhs == 1) ? mhsReguler.getNama() : mhsBeasiswa.getNama();
 
-                case 1:
+                System.out.println("\n=== MENU KEUANGAN (" + namaAktif.toUpperCase() + ") ===");
+                System.out.println("1. Tambah pemasukan");
+                System.out.println("2. Catat pengeluaran");
+                System.out.println("3. Lihat saldo");
+                System.out.println("4. Cek kondisi keuangan");
+                System.out.println("5. Cek status UKT");
+                System.out.println("6. Bayar UKT");
+                System.out.println("7. Lihat riwayat transaksi");
+                System.out.println("8. Ganti mahasiswa");
+                System.out.print("Pilih menu: ");
 
-                    double masuk;
+                int pilihan = input.nextInt();
 
+                if (pilihan == 1) {
                     System.out.print("Masukkan pemasukan: Rp");
-                    masuk = input.nextDouble();
+                    double masuk = input.nextDouble();
 
-                    //Calling Sequence
-                    mahasiswa.masukkan(masuk);
+                    if (pilihMhs == 1) {
+                        mhsReguler.masukkan(masuk);
+                    } else {
+                        mhsBeasiswa.masukkan(masuk);
+                    }
 
-                    break;
+                    if (masuk > 0) {
+                        // Menyimpan transaksi menggunakan Constructor Overloading 1
+                        dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, "Pemasukan", masuk);
+                        totalTransaksi++;
+                    }
 
-                case 2:
-
-                    double keluar;
-
+                } else if (pilihan == 2) {
                     System.out.print("Masukkan pengeluaran: Rp");
-                    keluar = input.nextDouble();
+                    double keluar = input.nextDouble();
+                    double saldoAwal = (pilihMhs == 1) ? mhsReguler.getSaldo() : mhsBeasiswa.getSaldo();
 
-                    //Calling Sequence
-                    mahasiswa.pengeluaran(keluar);
+                    if (pilihMhs == 1) {
+                        mhsReguler.pengeluaran(keluar);
+                    } else {
+                        mhsBeasiswa.pengeluaran(keluar);
+                    }
 
+                    if (keluar > 0 && keluar <= saldoAwal) {
+                        // Menyimpan transaksi menggunakan Constructor Overloading 1
+                        dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, "Pengeluaran", keluar);
+                        totalTransaksi++;
+                    }
+
+                } else if (pilihan == 3) {
+                    if (pilihMhs == 1) mhsReguler.lihatSaldo();
+                    else mhsBeasiswa.lihatSaldo();
+
+                } else if (pilihan == 4) {
+                    if (pilihMhs == 1) mhsReguler.cekuang();
+                    else mhsBeasiswa.cekuang();
+
+                } else if (pilihan == 5) {
+                    if (pilihMhs == 1) mhsReguler.cekUKT();
+                    else mhsBeasiswa.cekUKT();
+
+                } else if (pilihan == 6) {
+                    boolean belumLunas = (pilihMhs == 1) ? !mhsReguler.getUktLunas() : !mhsBeasiswa.getUktLunas();
+
+                    if (pilihMhs == 1) {
+                        mhsReguler.bayarUKT();
+                        if (belumLunas && mhsReguler.getUktLunas()) {
+                            dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, mhsReguler.getTagihanUKT());
+                            totalTransaksi++;
+                        }
+                    } else {
+                        mhsBeasiswa.bayarUKT();
+                        if (belumLunas && mhsBeasiswa.getUktLunas()) {
+                            dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, mhsBeasiswa.getTagihanUKT());
+                            totalTransaksi++;
+                        }
+                    }
+
+                } else if (pilihan == 7) {
+                    System.out.println("\n=== RIWAYAT TRANSAKSI ===");
+                    if (totalTransaksi == 0) {
+                        System.out.println("Belum ada transaksi.");
+                    } else {
+                        for (int i = 0; i < totalTransaksi; i++) {
+                            System.out.println((i + 1) + ". " + dataTransaksi[i].getNamaMhs() + " | "
+                                    + dataTransaksi[i].getJenisTransaksi() + " : Rp" + (long) dataTransaksi[i].getNominal());
+                        }
+                    }
+
+                } else if (pilihan == 8) {
                     break;
 
-                case 3:
-
-                    mahasiswa.lihatSaldo();
-
-                    break;
-
-                case 4:
-
-                    mahasiswa.cekuang();
-
-                    break;
-
-                case 5:
-
-                    mahasiswa.cekUKT();
-
-                    break;
-
-                case 6:
-
-                    mahasiswa.bayarUKT();
-
-                    break;
-
-                case 7:
-
-                    System.out.println("Program selesai.");
-
-                    input.close();
-
-                    return;
-
-                default:
-
+                } else {
                     System.out.println("Pilihan tidak tersedia!");
+                }
             }
         }
+
+        input.close();
     }
 }
