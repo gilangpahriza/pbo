@@ -1,14 +1,11 @@
 package keuangan;
 
-// SUPERCLASS: Kelas induk yang menyimpan atribut dan method umum untuk semua jenis mahasiswa
 public class AkunKeuangan {
-    // Access modifier 'protected' agar atribut ini bisa diwarisi dan diakses langsung oleh Subclass
     protected String nama;
     protected double saldo;
     protected double tagihanUKT;
     protected boolean uktLunas;
 
-    // Constructor Superclass untuk menginisialisasi data dasar keuangan mahasiswa
     public AkunKeuangan(String nama, double tagihanUKT) {
         this.nama = nama;
         this.saldo = 0.0;
@@ -16,7 +13,6 @@ public class AkunKeuangan {
         this.uktLunas = false;
     }
 
-    // Method Getter & Setter untuk mengambil dan mengubah nilai atribut
     public String getNama() { return nama; }
     public double getSaldo() { return saldo; }
     public double getTagihanUKT() { return tagihanUKT; }
@@ -32,7 +28,6 @@ public class AkunKeuangan {
         this.uktLunas = status;
     }
 
-    // Method untuk menambah pemasukan ke saldo
     public void masukkan(double jumlah) {
         if (jumlah > 0) {
             setSaldo(getSaldo() + jumlah);
@@ -44,7 +39,6 @@ public class AkunKeuangan {
         }
     }
 
-    // Method untuk mencatat pengeluaran dan mengurangi saldo
     public void pengeluaran(double jumlah) {
         if (jumlah <= 0) {
             System.out.println("Jumlah tidak valid.");
@@ -58,13 +52,11 @@ public class AkunKeuangan {
         }
     }
 
-    // Menampilkan saldo saat ini
     public void lihatSaldo() {
         System.out.println("\n=== INFORMASI SALDO (" + nama + ") ===");
         System.out.println("Saldo saat ini: Rp" + (long) getSaldo());
     }
 
-    // Mengecek kondisi aman/tipisnya saldo
     public void cekuang() {
         System.out.println("\n=== KONDISI KEUANGAN ===");
         if (getSaldo() > 500000) {
@@ -76,9 +68,13 @@ public class AkunKeuangan {
         }
     }
 
-    // Menampilkan informasi status UKT
+    // Method dasar yang akan di-override oleh masing-masing Subclass (Polymorphism)
+    public String getJalurMasuk() {
+        return "Umum";
+    }
+
     public void cekUKT() {
-        System.out.println("\n=== STATUS UKT (" + nama.toUpperCase() + ") ===");
+        System.out.println("\n=== STATUS UKT (" + getJalurMasuk().toUpperCase() + ") ===");
         System.out.println("Tagihan UKT: Rp" + (long) getTagihanUKT());
         if (getUktLunas()) {
             System.out.println("Status UKT: LUNAS");
@@ -89,7 +85,6 @@ public class AkunKeuangan {
         System.out.println("Saldo saat ini: Rp" + (long) getSaldo());
     }
 
-    // Method untuk memproses pembayaran UKT dari saldo
     public void bayarUKT() {
         System.out.println("\n=== PEMBAYARAN UKT ===");
         if (getUktLunas()) {

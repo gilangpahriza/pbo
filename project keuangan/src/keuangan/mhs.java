@@ -4,22 +4,28 @@ import java.util.Scanner;
 
 public class Mhs {
 
+    // POLYMORPHISM: Parameter bertipe Superclass (AkunKeuangan[])
+    public static void cetakDaftarAkun(AkunKeuangan[] daftarAkun) {
+        for (int i = 0; i < daftarAkun.length; i++) {
+            System.out.println((i + 1) + ". " + daftarAkun[i].getNama() + " (" + daftarAkun[i].getJalurMasuk() + ")");
+        }
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        // Inisialisasi objek langsung dari masing-masing Subclass (tersimpan di Heap Memory)
-        MahasiswaReguler mhsReguler = new MahasiswaReguler("Budi");
-        MahasiswaBeasiswa mhsBeasiswa = new MahasiswaBeasiswa("Siti");
+        // POLYMORPHISM: Array bertipe Superclass menampung objek Subclass yang berbeda
+        AkunKeuangan[] daftarMhs = {
+            new MahasiswaReguler("Budi"),
+            new MahasiswaBeasiswa("Siti")
+        };
 
-        // Array untuk menyimpan riwayat transaksi keuangan
         Transaksi[] dataTransaksi = new Transaksi[50];
         int totalTransaksi = 0;
 
-     
         while (true) {
             System.out.println("\n=== PILIH AKUN MAHASISWA ===");
-            System.out.println("1. " + mhsReguler.getNama() + " (" + mhsReguler.getJalurMasuk() + ")");
-            System.out.println("2. " + mhsBeasiswa.getNama() + " (" + mhsBeasiswa.getJalurMasuk() + ")");
+            cetakDaftarAkun(daftarMhs);
             System.out.println("0. Keluar Program");
             System.out.print("Pilih mahasiswa: ");
             int pilihMhs = input.nextInt();
@@ -29,16 +35,16 @@ public class Mhs {
                 break;
             }
 
-            if (pilihMhs != 1 && pilihMhs != 2) {
+            if (pilihMhs < 1 || pilihMhs > daftarMhs.length) {
                 System.out.println("Pilihan tidak tersedia!");
                 continue;
             }
 
-           
-            while (true) {
-                String namaAktif = (pilihMhs == 1) ? mhsReguler.getNama() : mhsBeasiswa.getNama();
+            // POLYMORPHISM: Referensi bertipe Superclass menunjuk ke objek Subclass yang dipilih
+            AkunKeuangan mahasiswa = daftarMhs[pilihMhs - 1];
 
-                System.out.println("\n=== MENU KEUANGAN (" + namaAktif.toUpperCase() + ") ===");
+            while (true) {
+                System.out.println("\n=== MENU KEUANGAN (" + mahasiswa.getNama().toUpperCase() + ") ===");
                 System.out.println("1. Tambah pemasukan");
                 System.out.println("2. Catat pengeluaran");
                 System.out.println("3. Lihat saldo");
@@ -54,63 +60,40 @@ public class Mhs {
                 if (pilihan == 1) {
                     System.out.print("Masukkan pemasukan: Rp");
                     double masuk = input.nextDouble();
-
-                    if (pilihMhs == 1) {
-                        mhsReguler.masukkan(masuk);
-                    } else {
-                        mhsBeasiswa.masukkan(masuk);
-                    }
+                    mahasiswa.masukkan(masuk);
 
                     if (masuk > 0) {
-                        // Menyimpan transaksi menggunakan Constructor Overloading 1
-                        dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, "Pemasukan", masuk);
+                        dataTransaksi[totalTransaksi] = new Transaksi(mahasiswa.getNama(), "Pemasukan", masuk);
                         totalTransaksi++;
                     }
 
                 } else if (pilihan == 2) {
                     System.out.print("Masukkan pengeluaran: Rp");
                     double keluar = input.nextDouble();
-                    double saldoAwal = (pilihMhs == 1) ? mhsReguler.getSaldo() : mhsBeasiswa.getSaldo();
-
-                    if (pilihMhs == 1) {
-                        mhsReguler.pengeluaran(keluar);
-                    } else {
-                        mhsBeasiswa.pengeluaran(keluar);
-                    }
+                    double saldoAwal = mahasiswa.getSaldo();
+                    mahasiswa.pengeluaran(keluar);
 
                     if (keluar > 0 && keluar <= saldoAwal) {
-                        // Menyimpan transaksi menggunakan Constructor Overloading 1
-                        dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, "Pengeluaran", keluar);
+                        dataTransaksi[totalTransaksi] = new Transaksi(mahasiswa.getNama(), "Pengeluaran", keluar);
                         totalTransaksi++;
                     }
 
                 } else if (pilihan == 3) {
-                    if (pilihMhs == 1) mhsReguler.lihatSaldo();
-                    else mhsBeasiswa.lihatSaldo();
+                    mahasiswa.lihatSaldo();
 
                 } else if (pilihan == 4) {
-                    if (pilihMhs == 1) mhsReguler.cekuang();
-                    else mhsBeasiswa.cekuang();
+                    mahasiswa.cekuang();
 
                 } else if (pilihan == 5) {
-                    if (pilihMhs == 1) mhsReguler.cekUKT();
-                    else mhsBeasiswa.cekUKT();
+                    mahasiswa.cekUKT();
 
                 } else if (pilihan == 6) {
-                    boolean belumLunas = (pilihMhs == 1) ? !mhsReguler.getUktLunas() : !mhsBeasiswa.getUktLunas();
+                    boolean belumLunas = !mahasiswa.getUktLunas();
+                    mahasiswa.bayarUKT();
 
-                    if (pilihMhs == 1) {
-                        mhsReguler.bayarUKT();
-                        if (belumLunas && mhsReguler.getUktLunas()) {
-                            dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, mhsReguler.getTagihanUKT());
-                            totalTransaksi++;
-                        }
-                    } else {
-                        mhsBeasiswa.bayarUKT();
-                        if (belumLunas && mhsBeasiswa.getUktLunas()) {
-                            dataTransaksi[totalTransaksi] = new Transaksi(namaAktif, mhsBeasiswa.getTagihanUKT());
-                            totalTransaksi++;
-                        }
+                    if (belumLunas && mahasiswa.getUktLunas()) {
+                        dataTransaksi[totalTransaksi] = new Transaksi(mahasiswa.getNama(), mahasiswa.getTagihanUKT());
+                        totalTransaksi++;
                     }
 
                 } else if (pilihan == 7) {
